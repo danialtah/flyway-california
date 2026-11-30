@@ -71,6 +71,9 @@ function setUpNear(status, onChange) {
       finding++;
       point = newPoint;
       pressed(usingLocation());
+      // A typed place keeps the field in its focused look while it's in use.
+      $("near-place").closest(".field").classList.toggle("active",
+        Boolean(point) && !usingLocation() && $("near-place").value.trim() !== "");
       radius.disable(!point);
       status.set({ point, miles });
       onChange();

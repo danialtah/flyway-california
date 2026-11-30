@@ -77,7 +77,7 @@ a { color: inherit; }
   border: 1.5px solid var(--color-border); border-radius: 12px; background: var(--color-background);
   color: var(--color-secondary); cursor: text;
 }
-.field:focus-within { border-color: var(--color-ocean-blue); box-shadow: inset 0 0 0 0.5px var(--color-ocean-blue); }
+.field:focus-within, .field.active { border-color: var(--color-ocean-blue); box-shadow: inset 0 0 0 0.5px var(--color-ocean-blue); }
 .field input {
   flex: 1; min-width: 0; border: 0; padding: 0; background: none; outline: none;
   font: 400 16px/normal var(--font-sans); color: var(--color-text-primary);
