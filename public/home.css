@@ -23,6 +23,17 @@
   font: 400 16px/normal var(--font-sans); color: var(--color-text-primary); white-space: nowrap;
 }
 @media (hover: hover) { .locate:hover { background: var(--color-surface); } }
+/* Touch screens: no ripple or tap flash on this toggle; while the finger is
+   down it already shows the state the tap switches to. */
+@media (hover: none) {
+  .locate { -webkit-tap-highlight-color: transparent; }
+  .locate:active:not([aria-pressed="true"]) {
+    background: var(--color-sky-blue); border-color: var(--color-ocean-blue); color: var(--color-ocean-blue); font-weight: 500;
+  }
+  .locate[aria-pressed="true"]:active {
+    background: none; border-color: var(--color-border); color: var(--color-text-primary); font-weight: 400;
+  }
+}
 .locate[aria-pressed="true"] {  /* Figma "Use my location (primary)" 118:2113, with the same pin icon */
   background: var(--color-sky-blue); border-color: var(--color-ocean-blue); color: var(--color-ocean-blue); font-weight: 500;
 }

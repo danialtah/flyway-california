@@ -46,8 +46,10 @@ function setUpMenu() {
 }
 
 // Press ripple, touch screens only: a circle spreads from the finger and
-// fades out, over the control's pressed color.
-const PRESSABLE = ".pill, .button, .text-button, .locate, .show-more, .more-toggle, .row-head, .icon-button, "
+// fades out, over the control's pressed color. "Use my location" has no
+// ripple: on its full-width phone button the clipped circle looked like a
+// second, smaller button. It shows its next state while pressed instead.
+const PRESSABLE = ".pill, .button, .text-button, .show-more, .more-toggle, .row-head, .icon-button, "
   + ".mobile-menu .menu a, .menu [role=option], .menu [role=menuitem]";
 
 function setUpRipple() {

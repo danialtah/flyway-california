@@ -617,7 +617,7 @@ a { color: inherit; }
 @media (hover: none) {
   .pill, .button, .text-button, .locate, .show-more, .more-toggle, .row-head, .icon-button,
   .menu [role="option"], .menu [role="menuitem"], .carousel-dots button { position: relative; overflow: hidden; }
-  .pill:active:not(:disabled), .more-toggle:active, .locate:active, .icon-button:active,
+  .pill:active:not(:disabled), .more-toggle:active, .icon-button:active,
   .mobile-menu .menu a:active, .menu [role="option"]:active, .menu [role="menuitem"]:active { background: var(--color-pill-pressed); }
   .button:active, .menu-toggle[aria-expanded="true"]:active { background: var(--color-sky-pressed); }
   .pill[aria-pressed="true"]:active, .pill[aria-expanded="true"]:active { background: var(--color-sky-pressed); }
