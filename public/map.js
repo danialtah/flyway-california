@@ -144,6 +144,8 @@ export function showPins(mapParts, places, area = null) {
   pins.clearLayers();
   mapParts.circle?.remove();
   mapParts.circle = null;
+  mapParts.you?.remove();
+  mapParts.you = null;
   const points = places
     .filter((p) => p.lat != null && p.lng != null)
     .sort((a, b) => DRAW_ORDER.indexOf(a.group) - DRAW_ORDER.indexOf(b.group));
@@ -155,11 +157,23 @@ export function showPins(mapParts, places, area = null) {
       radius: area.miles * METERS_PER_MILE, color: CIRCLE_COLOR, weight: 2, dashArray: "6 4",
       fillOpacity: 0.05, interactive: false,
     }).addTo(map);
+    if (area.point.name === "your location") mapParts.you = youAreHere(area.point).addTo(map);
     fitWhole(map, mapParts.circle.getBounds());
   } else if (area?.bounds) fitWhole(map, area.bounds);
   else if (points.length === 1) map.setView([points[0].lat, points[0].lng], PIN_ZOOM);
   else if (points.length) fitState(map, points.map((p) => [p.lat, p.lng]));
   else fitState(map, CALIFORNIA);
+}
+
+// The visitor's own position, from "Use my location": a blue dot with a
+// white outline and a soft halo. It sits in Leaflet's marker pane, above the
+// bird pins, and doesn't take clicks, so pins under it still open.
+function youAreHere({ lat, lng }) {
+  return L.marker([lat, lng], {
+    icon: L.divIcon({ className: "you-are-here", iconSize: [14, 14], html: "<span></span>" }),
+    interactive: false, keyboard: false, title: "Your location", alt: "Your location",
+    zIndexOffset: 1000,
+  });
 }
 
 // Statewide views (and the pins in them) zoom in quarter steps.
